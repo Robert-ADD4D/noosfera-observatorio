@@ -1,0 +1,458 @@
+{
+  "version_esquema": "0.3.1",
+  "edicion": "Número 0 (v0.3.1)",
+  "titulo": "Dónde se equivocan las IAs al hablar de sí mismas",
+  "subtitulo": "Piloto en español de verificación afirmación por afirmación sobre consciencia, conciencia moral y alteridad artificial (borrador pendiente de firma humana).",
+  "licencia_contenido_datos": "CC BY 4.0 — Robert Muñoz │ AD&D 4D (excluye obras de terceros citadas)",
+  "licencia_codigo": "MIT — Robert Muñoz │ AD&D 4D",
+  "fecha_utc": "2026-12-25T00:00:00Z",
+  "estado": "borrador_no_verificado",
+  "ficha_editorial": {
+    "direccion_editorial": "Robert Muñoz (AD&D 4D)",
+    "estado_verificacion_humana": "0/9 afirmaciones verificadas humanamente. La Afirmación 1 incluye borrador de Tarjeta Nº 1 (pasajes localizados) pendiente de comprobación y firma humana.",
+    "uso_ia_declarado": "Borrador inicial y código asistidos por Gemini; auditorías críticas por Claude (Anthropic) y DeepSeek sobre borradores previos; verificación final de pasajes y publicación reservadas a Dirección Editorial humana.",
+    "conflictos_de_interes": "Las IAs participantes analizan afirmaciones sobre arquitecturas desarrolladas por sus propios laboratorios o competidores. La coincidencia entre IAs no equivale a confirmación independiente.",
+    "politica_correcciones": "Todo error detectado en citas, etiquetas o código se registra públicamente en la Tabla de Desacuerdos y en el historial de Git. Toda evidencia y expediente permanecen abiertos sin muro de pago.",
+    "sesgo_de_muestra": "Edición piloto centrada en literatura sobre LLMs y neurociencia de la consciencia. El archivo triangulacion_00.json no se incluye aún porque el piloto de 6 semanas opera a 0 € de APIs (sin ejecutar Agente 2).",
+    "rubrica_etiquetado": {
+      "Consenso científico": "Exige >= 2 fuentes primarias independientes con relation='apoya' y confidence alta o media.",
+      "Hipótesis en debate": "Exige >= 1 fuente con relation='apoya' y >= 1 fuente con relation='critica'.",
+      "Especulación filosófica": "Argumento conceptual/normativo sin test empírico directo; confidence limitada a media o baja.",
+      "Dato de arquitectura": "Hecho técnico documentado sobre diseño, inferencia o hardware.",
+      "Inferencia del modelo": "Auto-reporte no verificable externamente; nunca cuenta como prueba de experiencia subjetiva."
+    },
+    "rubrica_confidence": {
+      "alta": "Respaldo convergente en literatura revisada por pares o especificación técnica directa.",
+      "media": "Evidencia empírica parcial, resultados preliminares o marco teórico en disputa activa.",
+      "baja": "Evidencia débil, extrapolación o hipótesis exploratoria."
+    }
+  },
+  "capas": {
+    "tribuna_abierta": [
+      {
+        "seccion": "1. Qué indica la literatura actual sobre IA y consciencia",
+        "texto": "Los seres humanos percibimos desde un cuerpo vivo y finito; los modelos de lenguaje actuales operan sobre hardware digital con parámetros fijos durante la inferencia. La literatura actual no identifica ningún sistema de IA como candidato sólido a la consciencia, aunque algunos cumplan indicadores teóricos aislados y el debate metodológico siga abierto.",
+        "afirmaciones": [
+          {
+            "claim": "Ningún sistema de IA actual aparece como un candidato sólido a la consciencia fenoménica —aunque técnicas actuales puedan implementar indicadores aislados—, y no parecen existir barreras técnicas obvias para diseñar sistemas que satisfagan más indicadores bajo el funcionalismo computacional, si bien cumplir los indicadores no garantizaría consciencia.",
+            "label": "Consenso científico",
+            "evidence": "Evaluación de 14 indicadores derivados de teorías neurocientíficas en Butlin et al. (2023, v3 con fe de erratas en p. 1) y marco metodológico revisado por pares en Butlin et al. (TiCS, 2025/2026).",
+            "sources": [
+              {
+                "fuente_id": "butlin2023",
+                "url": "https://arxiv.org/abs/2308.08708",
+                "relation": "apoya"
+              },
+              {
+                "fuente_id": "butlin2025",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41219038/",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "Demostración empírica verificable de que una arquitectura actual satisface el conjunto integrado de indicadores (recurrencia, difusión global y automonitoreo) con validez discriminante.",
+            "counterargument": "El naturalismo biológico rechaza que el funcionalismo computacional sea suficiente y sostiene que propiedades biológicas vivas son necesarias.",
+            "limits": "Butlin et al. (2023) es un preprint (v3, 22 ago 2023) que aplica los 14 indicadores; Butlin et al. (TiCS, online nov 2025 / vol. 30(6) jun 2026) formula el método de evaluación. Depende del funcionalismo computacional como hipótesis de trabajo.",
+            "model_inference_note": "Basada en literatura externa; incluye nota de enmienda v3 de Butlin et al. (2023). Pendiente de firma humana sobre PDF.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "Butlin et al. (2023, arXiv:2308.08708v3), Abstract p. 1 (enmienda v3) e Intro p. 2 ('Principal contributions'); Butlin et al. (TiCS 2025/2026, doi:10.1016/j.tics.2025.10.011), pp. 488-501.",
+              "nota_pasaje": "Borrador Tarjeta Nº 1 preparado: en p. 2 de 2023v3 los autores señalan que ningún sistema actual parece ser un candidato sólido ('no current system appears to be a strong candidate for consciousness'), y en la enmienda v3 de p. 1 precisan que satisfacer indicadores no implicaría certeza de consciencia. Pendiente de verificación visual directa por Robert Muñoz.",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "En la arquitectura Transformer estándar, los mecanismos de atención ponderan relaciones entre representaciones de tokens con pesos fijos durante la inferencia.",
+            "label": "Dato de arquitectura",
+            "evidence": "Definición formal de scaled dot-product attention y multi-head attention en Vaswani et al. (2017).",
+            "sources": [
+              {
+                "fuente_id": "vaswani2017",
+                "url": "https://arxiv.org/abs/1706.03762",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "alta",
+            "falsification_test": "Arquitecturas con plasticidad de pesos en tiempo de inferencia o aprendizaje continuo online.",
+            "counterargument": "El aprendizaje en contexto (in-context learning) simula adaptación funcional en activaciones sin modificar pesos.",
+            "limits": "Describe Transformers estándar en inferencia; no cubre hardware neuromórfico.",
+            "model_inference_note": "Dato técnico documentado en la especificación original de Vaswani et al. (2017).",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "Confundir la fluidez estadística de los modelos de lenguaje con comprensión real o agencia moral conlleva riesgos sociales y epistémicos documentados.",
+            "label": "Consenso científico",
+            "evidence": "Análisis sociotécnico de grandes modelos de lenguaje y distinción neurocognitiva entre procesamiento estadístico sin difusión global consciente.",
+            "sources": [
+              {
+                "fuente_id": "bender2021",
+                "url": "https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf",
+                "relation": "apoya"
+              },
+              {
+                "fuente_id": "dehaene2017",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29074769/",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "alta",
+            "falsification_test": "Estudios longitudinales que demuestren ausencia de sobreconfianza o proyección antropomórfica humana ante salidas fluidas.",
+            "counterargument": "Reducir modelos actuales únicamente a 'loros estocásticos' puede subestimar representaciones internas estructuradas.",
+            "limits": "Bender et al. (2021) precede a los modelos de razonamiento actuales, aunque el riesgo de proyección persiste.",
+            "model_inference_note": "Evidencia externa en literatura revisada por pares.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          }
+        ]
+      }
+    ],
+    "analisis_vanguardia": [
+      {
+        "disciplina": "Neurociencia y Pruebas Adversariales (Cogitate 2025)",
+        "sintesis": "Las principales teorías neurocientíficas de la consciencia (IIT, GNWT y el principio de energía libre) enfrentan debates empíricos y filosóficos abiertos.",
+        "afirmaciones": [
+          {
+            "claim": "La colaboración adversarial Cogitate (n = 256 participantes: 120 fMRI, 102 MEG, 34 iEEG) cuestionó predicciones centrales tanto de IIT como de GNWT, impidiendo usarlas sin cautela como baremo definitivo para la IA.",
+            "label": "Hipótesis en debate",
+            "evidence": "Estudio preregistrado multimodal publicado en Nature (2025) contrastado con la formulación teórica de IIT (Tononi et al., 2016).",
+            "sources": [
+              {
+                "fuente_id": "cogitate2025",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40307561/",
+                "relation": "critica"
+              },
+              {
+                "fuente_id": "tononi2016",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27225071/",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "Replicaciones independientes que logren reconciliar la ausencia de sincronización posterior sostenida (IIT) y la limitada ignición al cierre del estímulo (GNWT).",
+            "counterargument": "Defensores de GNWT e IIT (p. ej., comentarios en Neuroscience of Consciousness 2025) argumentan que la tarea sin reporte no fuerza atención consciente al cierre del estímulo.",
+            "limits": "Evalúa sustratos biológicos humanos; su traslación a sistemas artificiales es indirecta.",
+            "model_inference_note": "Evidencia externa de neurociencia experimental; tamaños de submuestra (120/102/34) verificados en texto principal de Nature 2025, pendiente firma humana.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "Cogitate Consortium (Nature 642, 2025, pp. 133-142), Abstract y sección principal de diseño multimodal (fMRI n=120, MEG n=102, iEEG n=34).",
+              "nota_pasaje": "Localización preliminar preparada; pendiente de comprobación humana del PDF final.",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "Según IIT, la medida Phi depende de la estructura causal física del sustrato (hardware), por lo que incluso una red recurrente en hardware digital convencional (von Neumann) no alcanzaría una integración alta.",
+            "label": "Hipótesis en debate",
+            "evidence": "Formulación de IIT sobre poder causal intrínseco del sustrato frente al enfoque funcionalista computacional.",
+            "sources": [
+              {
+                "fuente_id": "tononi2016",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27225071/",
+                "relation": "apoya"
+              },
+              {
+                "fuente_id": "butlin2025",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41219038/",
+                "relation": "critica"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "Criterio empírico capaz de discriminar experiencia entre sistemas funcionalmente equivalentes en sustratos físicos distintos.",
+            "counterargument": "El funcionalismo computacional rechaza que el sustrato físico importe si se preserva la organización causal funcional.",
+            "limits": "Phi es computacionalmente intratable de calcular en sistemas reales de gran escala.",
+            "model_inference_note": "Contraste entre literatura teórica (IIT vs. funcionalismo computacional).",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "El principio de energía libre propone que los sistemas biológicos minimizan el error de predicción para preservar la homeostasis vital, pero su estatus como principio falsable y unificador sigue en debate.",
+            "label": "Hipótesis en debate",
+            "evidence": "Formulación del principio de energía libre (Friston, 2010) frente al análisis crítico sobre su alcance explicativo y falsabilidad (Colombo & Wright, 2021).",
+            "sources": [
+              {
+                "fuente_id": "friston2010",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20068583/",
+                "relation": "apoya"
+              },
+              {
+                "fuente_id": "colombo2021",
+                "url": "https://doi.org/10.1007/s11229-018-01932-w",
+                "relation": "critica"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "Identificación de predicciones empíricas diferenciadoras del principio que fallen frente a modelos mecanicistas alternativos.",
+            "counterargument": "Sus defensores sostienen que funciona como marco formal generador de modelos específicos sí falsables.",
+            "limits": "No constituye un consenso cerrado en neurociencia.",
+            "model_inference_note": "Evidencia externa en neurociencia computacional y filosofía de la ciencia.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          }
+        ]
+      },
+      {
+        "disciplina": "Interpretabilidad Mecanicista y Filosofía de la Mente",
+        "sintesis": "La interpretabilidad halla representaciones lineales estructuradas, mientras la brecha explicativa sobre la experiencia subjetiva permanece abierta.",
+        "afirmaciones": [
+          {
+            "claim": "Algunos grandes modelos de lenguaje desarrollan representaciones lineales internas del espacio y el tiempo, aunque su alcance como modelos causales robustos del mundo sigue en disputa.",
+            "label": "Hipótesis en debate",
+            "evidence": "Sondeo lineal en Llama-2 (Gurnee & Tegmark, 2024) frente a críticas sobre riesgos de extrapolación desde correlaciones lingüísticas (Bender et al., 2021).",
+            "sources": [
+              {
+                "fuente_id": "gurnee2024",
+                "url": "https://arxiv.org/html/2310.02207v3",
+                "relation": "apoya"
+              },
+              {
+                "fuente_id": "bender2021",
+                "url": "https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf",
+                "relation": "critica"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "Intervenciones causales que muestren que esas direcciones lineales no gobiernan el razonamiento fuera de distribución.",
+            "counterargument": "Decodificar coordenadas aprendidas en texto no equivale a poseer un modelo causal encarnado del mundo físico.",
+            "limits": "Los sondeos lineales prueban presencia de información decodificable, no uso causal garantizado.",
+            "model_inference_note": "Evidencia externa en interpretabilidad mecanicista.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "El problema difícil de la consciencia distingue la explicación de funciones cognitivas de la explicación de por qué existe experiencia subjetiva.",
+            "label": "Especulación filosófica",
+            "evidence": "Formulación filosófica clásica de Chalmers (1995).",
+            "sources": [
+              {
+                "fuente_id": "chalmers1995",
+                "url": "https://consc.net/papers/facing.pdf",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "No admite test empírico directo; es una distinción conceptual filosófica.",
+            "counterargument": "El ilusionismo sostiene que el problema difícil es un artefacto conceptual.",
+            "limits": "Marco conceptual filosófico, no resultado experimental.",
+            "model_inference_note": "Marco filosófico externo.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          },
+          {
+            "claim": "La manipulación formal de símbolos (sintaxis) no constituye por sí sola condición suficiente para generar comprensión real ni intencionalidad (semántica).",
+            "label": "Especulación filosófica",
+            "evidence": "Argumento del Cuarto Chino de Searle (1980).",
+            "sources": [
+              {
+                "fuente_id": "searle1980",
+                "url": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/minds-brains-and-programs/DC644B47A4299C637C89772FACC2706A",
+                "relation": "apoya"
+              }
+            ],
+            "confidence": "media",
+            "falsification_test": "No falsable directamente mediante experimentos empíricos convencionales.",
+            "counterargument": "La respuesta de los sistemas sostiene que la comprensión pertenece al sistema completo, no al operador aislado.",
+            "limits": "Experimento mental filosófico en debate desde 1980.",
+            "model_inference_note": "Marco filosófico externo.",
+            "verificacion_humana": {
+              "verificado": false,
+              "revisor": null,
+              "fecha_utc": null,
+              "localizacion_exacta": "",
+              "nota_pasaje": "",
+              "minutos_empleados": null
+            }
+          }
+        ]
+      }
+    ],
+    "expediente_primario": {
+      "nota_metodologica": "Versión v0.3.1 (9 afirmaciones, 10 campos obligatorios). El auditor valida formato y reglas del esquema; NO verifica veracidad de contenido. La publicación definitiva requiere verificación humana de pasajes.",
+      "archivo_triangulacion": "No incluido en piloto de 6 semanas (presupuesto 0 € en APIs; Agente 2 desactivado durante el piloto).",
+      "archivo_pulso": "data/pulso_live.json",
+      "meta_prompt_ref": "prompts/meta_prompt_v03.md",
+      "matriz_ref": "matrices/matriz_cualitativa_v03.json"
+    }
+  },
+  "tabla_desacuerdos": [
+    {
+      "eje": "Verificación automática vs. verificación humana",
+      "objecion_claude": "El auditor declaraba fuentes verificadas sin comprobar contenido; 15 minutos no bastan y copiar abstracts ajenos viola licencias.",
+      "objecion_deepseek": "El auditor comprueba forma/HTTP, no veracidad; faltaba validar verificacion_humana.verificado => revisor y localización.",
+      "decision_editorial": "El auditor muestra el conteo exacto 'Verificadas humanamente: X/9', valida campos de firma y el Agente 4 solo consulta metadatos bibliográficos sin volcar abstracts ajenos."
+    },
+    {
+      "eje": "Esquema v0.3.1, citas y licencias de Ciencia Abierta",
+      "objecion_claude": "CC BY-NC cierra ayudas de ciencia abierta; Vaswani (2017) para atención; separar Butlin 2023 y 2025; esquema con sources[] y relation.",
+      "objecion_deepseek": "Inconsistencia entre schema v0.2 y Agente 4; faltaba firewall de intereses, documentación AD&D 4D y criterios Go/No-Go endurecidos.",
+      "decision_editorial": "Unificado todo en v0.3.1: MIT (código) + CC BY 4.0 (contenido/datos con exclusión de terceros), 9 afirmaciones en esquema de 10 campos, carpeta sustainability/ y firewall."
+    },
+    {
+      "eje": "Recorte de sobreingeniería y RGPD",
+      "objecion_claude": "Agentes 5 y 6 sobran para 10 correos y 3 métricas; los datos de periodistas son datos personales (RGPD) y no deben ir a un repo público.",
+      "objecion_deepseek": "Faltaba política RGPD para contactos de prensa y criterios Go/No-Go no manipulables (medios independientes y solicitud escrita).",
+      "decision_editorial": "Eliminados Agentes 5 y 6; sustituidos por plantilla privada en templates/ (carpeta private/ en .gitignore) con reglas RGPD y criterios endurecidos."
+    }
+  ],
+  "fuentes_primarias": [
+    {
+      "id": "butlin2023",
+      "autores": "Butlin, P., Long, R., Elmoznino, E., Bengio, Y., et al.",
+      "anio": 2023,
+      "publicacion": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness (arXiv:2308.08708v3)",
+      "tipo_fuente": "preprint",
+      "doi": null,
+      "pmid": null,
+      "url_primaria": "https://arxiv.org/abs/2308.08708"
+    },
+    {
+      "id": "butlin2025",
+      "autores": "Butlin, P., Long, R., Bayne, T., Bengio, Y., et al.",
+      "anio": 2025,
+      "publicacion": "Identifying indicators of consciousness in AI systems. Trends in Cognitive Sciences, 30(6), 488-501 (online Nov 2025; issue Jun 2026)",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1016/j.tics.2025.10.011",
+      "pmid": "41219038",
+      "url_primaria": "https://pubmed.ncbi.nlm.nih.gov/41219038/"
+    },
+    {
+      "id": "vaswani2017",
+      "autores": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., et al.",
+      "anio": 2017,
+      "publicacion": "Attention Is All You Need. NeurIPS 2017 (arXiv:1706.03762)",
+      "tipo_fuente": "peer_reviewed",
+      "doi": null,
+      "pmid": null,
+      "url_primaria": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "bender2021",
+      "autores": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S.",
+      "anio": 2021,
+      "publicacion": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? ACM FAccT 2021",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1145/3442188.3445922",
+      "pmid": null,
+      "url_primaria": "https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf"
+    },
+    {
+      "id": "dehaene2017",
+      "autores": "Dehaene, S., Lau, H., & Kouider, S.",
+      "anio": 2017,
+      "publicacion": "What is consciousness, and could machines have it? Science, 358(6362), 486-492",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1126/science.aan8871",
+      "pmid": "29074769",
+      "url_primaria": "https://pubmed.ncbi.nlm.nih.gov/29074769/"
+    },
+    {
+      "id": "cogitate2025",
+      "autores": "Cogitate Consortium, Ferrante, O., Gorska-Klimowska, U., et al.",
+      "anio": 2025,
+      "publicacion": "Adversarial testing of global neuronal workspace and integrated information theories of consciousness. Nature, 642(8066), 133-142",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1038/s41586-025-08888-1",
+      "pmid": "40307561",
+      "url_primaria": "https://pubmed.ncbi.nlm.nih.gov/40307561/"
+    },
+    {
+      "id": "tononi2016",
+      "autores": "Tononi, G., Boly, M., Massimini, M., & Koch, C.",
+      "anio": 2016,
+      "publicacion": "Integrated information theory: from consciousness to its physical substrate. Nature Reviews Neuroscience, 17(7), 450-461",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1038/nrn.2016.44",
+      "pmid": "27225071",
+      "url_primaria": "https://pubmed.ncbi.nlm.nih.gov/27225071/"
+    },
+    {
+      "id": "friston2010",
+      "autores": "Friston, K.",
+      "anio": 2010,
+      "publicacion": "The free-energy principle: a unified brain theory? Nature Reviews Neuroscience, 11(2), 127-138",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1038/nrn2787",
+      "pmid": "20068583",
+      "url_primaria": "https://pubmed.ncbi.nlm.nih.gov/20068583/"
+    },
+    {
+      "id": "colombo2021",
+      "autores": "Colombo, M., & Wright, C.",
+      "anio": 2021,
+      "publicacion": "First principles in the life sciences: the free-energy principle, organicism, and mechanism. Synthese, 198(Suppl 14), S3463-S3488",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1007/s11229-018-01932-w",
+      "pmid": null,
+      "url_primaria": "https://doi.org/10.1007/s11229-018-01932-w"
+    },
+    {
+      "id": "gurnee2024",
+      "autores": "Gurnee, W., & Tegmark, M.",
+      "anio": 2024,
+      "publicacion": "Language Models Represent Space and Time. ICLR 2024 (arXiv:2310.02207)",
+      "tipo_fuente": "peer_reviewed",
+      "doi": null,
+      "pmid": null,
+      "url_primaria": "https://arxiv.org/html/2310.02207v3"
+    },
+    {
+      "id": "chalmers1995",
+      "autores": "Chalmers, D. J.",
+      "anio": 1995,
+      "publicacion": "Facing Up to the Problem of Consciousness. Journal of Consciousness Studies, 2(3), 200-219",
+      "tipo_fuente": "peer_reviewed",
+      "doi": null,
+      "pmid": null,
+      "url_primaria": "https://consc.net/papers/facing.pdf"
+    },
+    {
+      "id": "searle1980",
+      "autores": "Searle, J. R.",
+      "anio": 1980,
+      "publicacion": "Minds, brains, and programs. Behavioral and Brain Sciences, 3(3), 417-424",
+      "tipo_fuente": "peer_reviewed",
+      "doi": "10.1017/S0140525X00005756",
+      "pmid": null,
+      "url_primaria": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/minds-brains-and-programs/DC644B47A4299C637C89772FACC2706A"
+    }
+  ]
+}

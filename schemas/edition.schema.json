@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOOSFERA Edition Schema v0.3.1",
+  "type": "object",
+  "required": [
+    "version_esquema",
+    "edicion",
+    "titulo",
+    "subtitulo",
+    "licencia_contenido_datos",
+    "licencia_codigo",
+    "fecha_utc",
+    "estado",
+    "ficha_editorial",
+    "capas",
+    "tabla_desacuerdos",
+    "fuentes_primarias"
+  ],
+  "properties": {
+    "version_esquema": {
+      "type": "string",
+      "const": "0.3.1"
+    },
+    "edicion": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "licencia_contenido_datos": {
+      "type": "string"
+    },
+    "licencia_codigo": {
+      "type": "string"
+    },
+    "fecha_utc": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "borrador_no_verificado",
+        "verificado_publicable"
+      ]
+    },
+    "ficha_editorial": {
+      "type": "object",
+      "required": [
+        "direccion_editorial",
+        "estado_verificacion_humana",
+        "uso_ia_declarado",
+        "conflictos_de_interes",
+        "politica_correcciones",
+        "sesgo_de_muestra",
+        "rubrica_etiquetado",
+        "rubrica_confidence"
+      ],
+      "properties": {
+        "direccion_editorial": {
+          "type": "string"
+        },
+        "estado_verificacion_humana": {
+          "type": "string"
+        },
+        "uso_ia_declarado": {
+          "type": "string"
+        },
+        "conflictos_de_interes": {
+          "type": "string"
+        },
+        "politica_correcciones": {
+          "type": "string"
+        },
+        "sesgo_de_muestra": {
+          "type": "string"
+        },
+        "rubrica_etiquetado": {
+          "type": "object",
+          "required": [
+            "Consenso científico",
+            "Hipótesis en debate",
+            "Especulación filosófica",
+            "Dato de arquitectura",
+            "Inferencia del modelo"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "rubrica_confidence": {
+          "type": "object",
+          "required": [
+            "alta",
+            "media",
+            "baja"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capas": {
+      "type": "object",
+      "required": [
+        "tribuna_abierta",
+        "analisis_vanguardia",
+        "expediente_primario"
+      ],
+      "properties": {
+        "tribuna_abierta": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "seccion",
+              "texto",
+              "afirmaciones"
+            ],
+            "properties": {
+              "seccion": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "afirmaciones": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/afirmacion_v031"
+                }
+              }
+            }
+          }
+        },
+        "analisis_vanguardia": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "disciplina",
+              "sintesis",
+              "afirmaciones"
+            ],
+            "properties": {
+              "disciplina": {
+                "type": "string"
+              },
+              "sintesis": {
+                "type": "string"
+              },
+              "afirmaciones": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/afirmacion_v031"
+                }
+              }
+            }
+          }
+        },
+        "expediente_primario": {
+          "type": "object",
+          "required": [
+            "nota_metodologica",
+            "archivo_triangulacion",
+            "archivo_pulso",
+            "meta_prompt_ref",
+            "matriz_ref"
+          ],
+          "properties": {
+            "nota_metodologica": {
+              "type": "string"
+            },
+            "archivo_triangulacion": {
+              "type": "string"
+            },
+            "archivo_pulso": {
+              "type": "string"
+            },
+            "meta_prompt_ref": {
+              "type": "string"
+            },
+            "matriz_ref": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tabla_desacuerdos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "eje",
+          "objecion_claude",
+          "objecion_deepseek",
+          "decision_editorial"
+        ],
+        "properties": {
+          "eje": {
+            "type": "string"
+          },
+          "objecion_claude": {
+            "type": "string"
+          },
+          "objecion_deepseek": {
+            "type": "string"
+          },
+          "decision_editorial": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fuentes_primarias": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "autores",
+          "anio",
+          "publicacion",
+          "tipo_fuente",
+          "url_primaria"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "autores": {
+            "type": "string"
+          },
+          "anio": {
+            "type": "integer"
+          },
+          "publicacion": {
+            "type": "string"
+          },
+          "tipo_fuente": {
+            "type": "string",
+            "enum": [
+              "peer_reviewed",
+              "preprint",
+              "documento_tecnico"
+            ]
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pmid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url_primaria": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "fuente_id",
+        "url",
+        "relation"
+      ],
+      "properties": {
+        "fuente_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "apoya",
+            "critica"
+          ]
+        }
+      }
+    },
+    "verificacion_humana": {
+      "type": "object",
+      "required": [
+        "verificado",
+        "revisor",
+        "fecha_utc",
+        "localizacion_exacta",
+        "nota_pasaje",
+        "minutos_empleados"
+      ],
+      "properties": {
+        "verificado": {
+          "type": "boolean"
+        },
+        "revisor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fecha_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "localizacion_exacta": {
+          "type": "string"
+        },
+        "nota_pasaje": {
+          "type": "string"
+        },
+        "minutos_empleados": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "afirmacion_v031": {
+      "type": "object",
+      "required": [
+        "claim",
+        "label",
+        "evidence",
+        "sources",
+        "confidence",
+        "falsification_test",
+        "counterargument",
+        "limits",
+        "model_inference_note",
+        "verificacion_humana"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "enum": [
+            "Consenso científico",
+            "Hipótesis en debate",
+            "Especulación filosófica",
+            "Dato de arquitectura",
+            "Inferencia del modelo"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source_ref"
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "alta",
+            "media",
+            "baja"
+          ]
+        },
+        "falsification_test": {
+          "type": "string"
+        },
+        "counterargument": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        },
+        "model_inference_note": {
+          "type": "string"
+        },
+        "verificacion_humana": {
+          "$ref": "#/$defs/verificacion_humana"
+        }
+      }
+    }
+  }
+}

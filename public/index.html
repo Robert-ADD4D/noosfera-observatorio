@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOOSFERA v0.3.1 — Observatorio de Inteligencias Colectivas</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --border: #1f293d;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #eab308;
+      --green: #34d399;
+      --purple: #c084fc;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { border-bottom: 1px solid var(--border); padding: 2rem 1.5rem 1.5rem; max-width: 1060px; margin: 0 auto; }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .status-pill { display: inline-block; margin-top: 0.5rem; font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); }
+    h1 { margin: 0.35rem 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 780px; margin: 0.4rem 0 1rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .tab-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.6rem 1.05rem; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600; }
+    .tab-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    main { max-width: 1060px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.2rem; }
+    .badge { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.18rem 0.5rem; border-radius: 6px; margin-left: 0.4rem; border: 1px solid currentColor; }
+    .badge.consenso { color: var(--green); }
+    .badge.hipotesis { color: var(--gold); }
+    .badge.filosofia { color: var(--purple); }
+    .badge.arquitectura { color: var(--cyan); }
+    details.audit { margin: 0.45rem 0 1rem 1rem; font-size: 0.86rem; color: var(--muted); border-left: 2px solid var(--border); padding-left: 0.8rem; }
+    details.audit summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 0.7rem; text-align: left; vertical-align: top; }
+    th { background: rgba(56, 189, 248, 0.06); color: var(--accent); }
+    a { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">NOOSFERA v0.3.1 · Ciencia Abierta y Periodismo Verificable · Modo Oscuro</div>
+    <h1 id="ed-titulo">Cargando edición...</h1>
+    <p class="subtitle" id="ed-subtitulo"></p>
+    <div id="verif-counter" class="status-pill">Comprobando estado de verificación...</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="capa1">Capa 1 · Tribuna Abierta</button>
+      <button class="tab-btn" data-tab="capa2">Capa 2 · Análisis de Vanguardia</button>
+      <button class="tab-btn" data-tab="desacuerdos">Tabla de Desacuerdos</button>
+      <button class="tab-btn" data-tab="capa3">Capa 3 · Ficha, Fuentes y Pulso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="capa1" class="panel active"></section>
+    <section id="capa2" class="panel"></section>
+    <section id="desacuerdos" class="panel">
+      <div class="card">
+        <h2>Tabla de Desacuerdos y Correcciones Públicas</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Eje</th><th>Objeción Claude</th><th>Objeción DeepSeek</th><th>Decisión Editorial v0.3.1</th></tr>
+            </thead>
+            <tbody id="desacuerdos-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="capa3" class="panel">
+      <div class="card">
+        <h2>Ficha Editorial y Estado de Verificación</h2>
+        <div id="ficha-editorial"></div>
+      </div>
+      <div class="card">
+        <h2>Pulso Científico (OpenAlex)</h2>
+        <div id="pulso-list">Consultando publicaciones...</div>
+      </div>
+      <div class="card">
+        <h2>Registro de Fuentes Primarias</h2>
+        <div id="fuentes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ed-footer">CC BY 4.0 (Contenido/Datos) · MIT (Código) — Robert Muñoz │ AD&D 4D</footer>
+
+  <script>
+    function safeHttpsLink(url, labelText) {
+      const a = document.createElement("a");
+      if (typeof url === "string" && url.startsWith("https://")) {
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.textContent = labelText;
+      return a;
+    }
+
+    function badgeClass(label) {
+      if (label.includes("Consenso")) return "consenso";
+      if (label.includes("Hipótesis")) return "hipotesis";
+      if (label.includes("arquitectura")) return "arquitectura";
+      return "filosofia";
+    }
+
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function renderClaimNode(a) {
+      const wrap = document.createElement("div");
+      const p = document.createElement("p");
+      p.appendChild(document.createTextNode("• " + a.claim + " "));
+      p.appendChild(el("span", a.label, "badge " + badgeClass(a.label)));
+      wrap.appendChild(p);
+
+      const det = el("details", undefined, "audit");
+      const vh = a.verificacion_humana || {};
+      const estadoVerif = vh.verificado ? `Verificado por ${vh.revisor} (${vh.fecha_utc})` : "Pendiente de firma humana";
+      det.appendChild(el("summary", `Ficha auditable (confianza: ${a.confidence} · ${estadoVerif})`));
+
+      const campos = [
+        ["Evidencia: ", a.evidence],
+        ["Test de falsabilidad: ", a.falsification_test],
+        ["Contraargumento: ", a.counterargument],
+        ["Límites: ", a.limits],
+        ["Nota de inferencia: ", a.model_inference_note],
+      ];
+      if (vh.localizacion_exacta) campos.push(["Localización en fuente: ", vh.localizacion_exacta]);
+      if (vh.nota_pasaje) campos.push(["Nota de pasaje: ", vh.nota_pasaje]);
+
+      campos.forEach(([k, v]) => {
+        const line = document.createElement("p");
+        line.appendChild(el("strong", k));
+        line.appendChild(document.createTextNode(v));
+        det.appendChild(line);
+      });
+
+      const srcP = document.createElement("p");
+      srcP.appendChild(el("strong", "Fuentes: "));
+      a.sources.forEach((s, idx) => {
+        if (idx > 0) srcP.appendChild(document.createTextNode(" · "));
+        srcP.appendChild(safeHttpsLink(s.url, `${s.fuente_id} (${s.relation}) ↗`));
+      });
+      det.appendChild(srcP);
+      wrap.appendChild(det);
+      return wrap;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn, .panel").forEach(n => n.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function cargarEdicion() {
+      const res = await fetch("data/edicion_00.json");
+      const ed = await res.json();
+      document.getElementById("ed-titulo").textContent = `${ed.edicion}: ${ed.titulo}`;
+      document.getElementById("ed-subtitulo").textContent = ed.subtitulo;
+      document.getElementById("ed-footer").textContent = `${ed.licencia_contenido_datos} · Código: ${ed.licencia_codigo} · Estado: ${ed.estado}`;
+
+      let total = 0, firmadas = 0;
+      const c1 = document.getElementById("capa1");
+      ed.capas.tribuna_abierta.forEach(s => {
+        const card = el("div", undefined, "card");
+        card.appendChild(el("h2", s.seccion));
+        card.appendChild(el("p", s.texto));
+        s.afirmaciones.forEach(a => {
+          total++;
+          if (a.verificacion_humana && a.verificacion_humana.verificado) firmadas++;
+          card.appendChild(renderClaimNode(a));
+        });
+        c1.appendChild(card);
+      });
+
+      const c2 = document.getElementById("capa2");
+      ed.capas.analisis_vanguardia.forEach(b => {
+        const card = el("div", undefined, "card");
+        card.appendChild(el("h2", b.disciplina));
+        const sin = el("p", b.sintesis);
+        sin.style.color = "var(--muted)";
+        card.appendChild(sin);
+        b.afirmaciones.forEach(a => {
+          total++;
+          if (a.verificacion_humana && a.verificacion_humana.verificado) firmadas++;
+          card.appendChild(renderClaimNode(a));
+        });
+        c2.appendChild(card);
+      });
+
+      document.getElementById("verif-counter").textContent = `Estado: ${ed.estado} · Verificadas humanamente: ${firmadas}/${total}`;
+
+      const db = document.getElementById("desacuerdos-body");
+      ed.tabla_desacuerdos.forEach(d => {
+        const tr = document.createElement("tr");
+        const td0 = document.createElement("td");
+        td0.appendChild(el("strong", d.eje));
+        tr.appendChild(td0);
+        tr.appendChild(el("td", d.objecion_claude));
+        tr.appendChild(el("td", d.objecion_deepseek));
+        tr.appendChild(el("td", d.decision_editorial));
+        db.appendChild(tr);
+      });
+
+      const fe = ed.ficha_editorial;
+      const feDiv = document.getElementById("ficha-editorial");
+      [
+        ["Dirección Editorial: ", fe.direccion_editorial],
+        ["Estado de verificación humana: ", fe.estado_verificacion_humana],
+        ["Uso de IA declarado: ", fe.uso_ia_declarado],
+        ["Conflictos de interés: ", fe.conflictos_de_interes],
+        ["Sesgo de muestra: ", fe.sesgo_de_muestra],
+        ["Política de correcciones: ", fe.politica_correcciones],
+      ].forEach(([k, v]) => {
+        const p = document.createElement("p");
+        p.appendChild(el("strong", k));
+        p.appendChild(document.createTextNode(v));
+        feDiv.appendChild(p);
+      });
+
+      const fl = document.getElementById("fuentes-list");
+      ed.fuentes_primarias.forEach(f => {
+        const p = document.createElement("p");
+        p.appendChild(el("strong", `${f.autores} (${f.anio}). `));
+        p.appendChild(el("em", `${f.publicacion} `));
+        p.appendChild(document.createTextNode(`[${f.tipo_fuente}] — `));
+        p.appendChild(safeHttpsLink(f.url_primaria, "Fuente primaria ↗"));
+        fl.appendChild(p);
+      });
+    }
+
+    async function cargarPulso() {
+      const container = document.getElementById("pulso-list");
+      container.textContent = "";
+      try {
+        const r = await fetch("data/pulso_live.json");
+        if (!r.ok) throw new Error("Sin pulso local");
+        const data = await r.json();
+        data.articulos.forEach(a => {
+          const p = document.createElement("p");
+          p.appendChild(document.createTextNode("• "));
+          p.appendChild(el("strong", a.titulo || "Sin título"));
+          p.appendChild(document.createTextNode(` (${a.fecha || "s/f"}) — ${a.autores || ""} · `));
+          p.appendChild(safeHttpsLink(a.doi_url, "DOI ↗"));
+          container.appendChild(p);
+        });
+      } catch {
+        container.textContent = "Pulso local pendiente de generación por Agente 1 (GitHub Actions).";
+      }
+    }
+
+    cargarEdicion();
+    cargarPulso();
+  </script>
+</body>
+</html>

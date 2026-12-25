@@ -1,0 +1,81 @@
+name: NOOSFERA v0.3.1 — Pipeline Autónomo (Jobs Separados)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      ejecutar_entrevista_multi_ia:
+        description: "Ejecutar ronda Multi-IA (DESACTIVADO en piloto 0 EUR; requiere OPENROUTER_API_KEY)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  generar_y_auditar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Configurar Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias fijadas
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Agente 1 — Rastreador Científico (OpenAlex)
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python agents/1_rastreador_cientifico.py
+
+      - name: Agente 2 — Entrevistador Multi-IA (Solo post-piloto)
+        if: ${{ inputs.ejecutar_entrevista_multi_ia == true }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python agents/2_entrevistador_multi_ia.py
+
+      - name: Tests unitarios y Auditor Epistémico
+        run: |
+          python -m unittest discover -s tests -v
+          python agents/3_auditor_epistemico.py --check-urls
+
+      - name: Subir artefactos generados (solo datos)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: noosfera-data-update
+          path: public/data/*.json
+
+  proponer_pr:
+    needs: generar_y_auditar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Descargar artefactos validados
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: noosfera-data-update
+          path: public/data
+
+      - name: Crear Pull Request con rama fechada (Aprobación humana obligatoria)
+        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6.1.0
+        with:
+          commit-message: "chore(noosfera-v0.3.1): actualización de pulso científico"
+          branch: noosfera/update-${{ github.run_id }}
+          title: "NOOSFERA v0.3.1 — Actualización automática #${{ github.run_number }} (Pendiente de Dirección)"
+          body: |
+            Propuesta generada en job separado de solo lectura y validada por tests unitarios + Auditor Epistémico v0.3.1.
+            - **Recordatorio:** El auditor valida formato y consistencia de esquema, no veracidad de contenido.
+            - Requiere revisión y aprobación humana antes de fusionar en `main`.

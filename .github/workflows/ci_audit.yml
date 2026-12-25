@@ -1,0 +1,31 @@
+name: NOOSFERA v0.3.1 — Auditoría CI (Push y Pull Request)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  auditoria_y_tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Configurar Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias fijadas
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Ejecutar tests unitarios del Auditor
+        run: python -m unittest discover -s tests -v
+
+      - name: Ejecutar Auditor Epistémico v0.3.1 (esquema + URLs informativo)
+        run: python agents/3_auditor_epistemico.py --check-urls
